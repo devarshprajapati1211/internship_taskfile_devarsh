@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zipp — Electric Scooter Rentals in Your City</title>
+  <meta name="description" content="Zipp lets you rent electric scooters by the minute. Scan, ride, and arrive faster — zero emissions, zero hassle. Available across Indian metro cities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --color-primary: #1DBA8A;
+      --color-accent:  #F5C842;
+      --color-dark:    #0E1A14;
+      --color-light:   #F2FBF7;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--color-light);
+      color: var(--color-dark);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--color-dark);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn-nav {
+      background: var(--color-primary);
+      color: var(--color-dark) !important;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 100px;
+      text-decoration: none;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--color-dark);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(29,186,138,0.15), transparent);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      max-width: 700px;
+      margin: 0 auto 1.2rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 460px;
+      margin: 0 auto 2.4rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--color-primary);
+      color: var(--color-dark);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .hero-scooter { margin-top: 3rem; }
+
+    /* FEATURES */
+    .features {
+      padding: 4rem 2rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .section-eyebrow {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      text-align: center;
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 3rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid rgba(29,186,138,0.15);
+      border-radius: 16px;
+      padding: 1.8rem 1.5rem;
+    }
+    .feature-icon { font-size: 28px; margin-bottom: 1rem; }
+    .feature-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p { font-size: 0.9rem; color: #555; }
+
+    /* HOW IT WORKS */
+    .how {
+      background: var(--color-dark);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .how .section-h2 { color: #fff; }
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .step {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 1.6rem 1.4rem;
+      min-width: 200px;
+      flex: 1;
+    }
+    .step-emoji { font-size: 28px; margin-bottom: 0.8rem; }
+    .step p { font-size: 0.9rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+    /* CTA BANNER */
+    .cta-banner {
+      background: var(--color-primary);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      letter-spacing: -0.5px;
+      margin-bottom: 0.8rem;
+    }
+    .cta-banner p {
+      color: rgba(14,26,20,0.65);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+    .btn-dark {
+      display: inline-block;
+      background: var(--color-dark);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--color-dark);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    footer .logo { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: var(--color-primary); }
+    footer small { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+    @media (max-width: 600px) {
+      .nav-links a:not(.btn-nav) { display: none; }
+      .steps { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">Zipp</span>
+    <div class="nav-links">
+      <a href="#">How It Works</a>
+      <a href="#">Pricing</a>
+      <a href="#" class="btn-nav">Ride Now →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Ride smart. Ride green.</p>
+    <h1>Your City, Your Ride</h1>
+    <p>Hop on an electric scooter in seconds — no keys, no fumes, no hassle.</p>
+    <a href="#" class="btn-primary">Ride Now →</a>
+
+    <div class="hero-scooter">
+      <svg viewBox="0 0 320 120" width="320" style="max-width:100%;opacity:0.92;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zipp electric scooter illustration">
+        <ellipse cx="80"  cy="100" rx="22" ry="12" fill="#1DBA8A" opacity="0.25"/>
+        <ellipse cx="248" cy="100" rx="22" ry="12" fill="#1DBA8A" opacity="0.25"/>
+        <circle cx="80"  cy="95" r="14" fill="none" stroke="#1DBA8A" stroke-width="5"/>
+        <circle cx="248" cy="95" r="14" fill="none" stroke="#1DBA8A" stroke-width="5"/>
+        <circle cx="80"  cy="95" r="4"  fill="#1DBA8A"/>
+        <circle cx="248" cy="95" r="4"  fill="#1DBA8A"/>
+        <path d="M80 95 L100 60 L200 60 L248 95" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="4" stroke-linecap="round"/>
+        <rect x="118" y="44" width="64" height="20" rx="6" fill="#F5C842" opacity="0.9"/>
+        <path d="M182 54 L210 40 L215 40" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="215" cy="40" r="5" fill="#F5C842"/>
+        <path d="M160 44 L160 30 L175 30" fill="none" stroke="#1DBA8A" stroke-width="3" stroke-linecap="round"/>
+        <rect x="160" y="23" width="30" height="10" rx="3" fill="#1DBA8A" opacity="0.85"/>
+        <text x="165" y="31" font-size="7" fill="#0E1A14" font-weight="700" font-family="sans-serif">ZIPP</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <p class="section-eyebrow">Why Zipp</p>
+    <h2 class="section-h2">Built for how you actually move</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Scan &amp; Go</h3>
+        <p>Unlock any scooter in under 10 seconds with the Zipp app.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Zero Emissions</h3>
+        <p>Every kilometre is 100% electric — better for you, better for the planet.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>Pay Per Minute</h3>
+        <p>Affordable per-minute pricing with no monthly commitments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <p class="section-eyebrow" style="color:var(--color-primary);">Simple as 1-2-3</p>
+    <h2 class="section-h2">Ride in three steps</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-emoji">📲</div>
+        <p>Download the app</p>
+      </div>
+      <div class="step">
+        <div class="step-emoji">📍</div>
+        <p>Find a scooter nearby</p>
+      </div>
+      <div class="step">
+        <div class="step-emoji">🛴</div>
+        <p>Scan &amp; ride away</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <h2>Ready to roll?</h2>
+    <p>Download Zipp free. First ride on us.</p>
+    <a href="#" class="btn-dark">Ride Now — It's Free</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="logo">Zipp</span>
+    <small>© 2026 Zipp Mobility Pvt. Ltd. All rights reserved.</small>
+  </footer>
+
+</body>
+</html>

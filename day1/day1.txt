@@ -1,0 +1,56 @@
+DAY 1 - Binary Search
+======================
+
+TOPIC: Binary Search
+
+CORE IDEA
+---------
+Binary Search is a fast way to find a value in a SORTED list.
+Instead of checking every item one by one, it repeatedly cuts
+the search space in half until the target is found.
+
+ANALOGY
+-------
+Like guessing a number between 1 and 100:
+  - Guess 50 → "Too high"
+  - Guess 25 → "Too low"
+  - Guess 37 → "Correct!"
+You never go backwards. You always cut the range in half.
+
+REQUIREMENTS
+------------
+- The list MUST be sorted before using binary search.
+
+CODE
+----
+def binary_search(arr, target):       # Define the function; takes a sorted list and the value to find
+    left = 0                          # Set the left boundary to the first index
+    right = len(arr) - 1             # Set the right boundary to the last index
+
+    while left <= right:              # Keep searching as long as the window hasn't collapsed
+        mid = (left + right) // 2    # Calculate the middle index (integer division, no decimals)
+
+        if arr[mid] == target:        # Check if the middle element is exactly what we want
+            return mid                # If yes, we found it — return the index immediately
+        elif arr[mid] < target:       # If middle is too small, our target must be to the right
+            left = mid + 1            # Move the left boundary past the middle to shrink left side
+        else:                         # Otherwise, the middle is too large, target is to the left
+            right = mid - 1           # Move the right boundary before the middle to shrink right side
+
+    return -1                         # If the loop ends, the target isn't in the list at all
+
+
+# --- Test it ---
+numbers = [10, 20, 30, 37, 50, 63, 75, 90]  # A pre-sorted list (binary search requires sorted input!)
+result = binary_search(numbers, 37)           # Call the function, searching for the value 37
+print(result)                                 # Prints: 3 (because 37 is at index 3)
+
+TIME COMPLEXITY
+---------------
+List size     | Linear search | Binary search
+100           | 100 steps     | 7 steps
+1,000         | 1,000 steps   | 10 steps
+1,000,000     | 1,000,000     | 20 steps
+
+Binary search runs in O(log n) time.
+Each step cuts the problem in half.

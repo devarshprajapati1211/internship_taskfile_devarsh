@@ -1,0 +1,88 @@
+DAY 2 - Tasks
+=============
+
+================================================================
+TASK 1: Pricing Table Web Component
+================================================================
+
+File created: Pricing.html
+Open it in your browser to see 3 pricing tiers: Basic, Pro, Enterprise.
+
+WHAT WAS BUILT:
+- Pure HTML + inline CSS (no frameworks)
+- 3 cards: Basic ($9), Pro ($29), Enterprise ($79)
+- "Pro" card is highlighted as "Most Popular"
+- Hover animations on each card
+- Checkmark/cross feature list per tier
+- Responsive layout using flexbox
+
+
+================================================================
+TASK 2: Java to JavaScript Translation
+================================================================
+
+ORIGINAL JAVA CODE:
+-------------------
+public class Main {
+    public static void main(String[] args) {
+        int[] numbers = {5, 10, 15, 20};
+        int sum = 0;
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] > 10) {
+                sum = sum + numbers[i];
+            }
+        }
+        System.out.println("Total: " + sum);
+    }
+}
+
+
+TRANSLATED JAVASCRIPT CODE:
+----------------------------
+
+// In JavaScript, there is no class wrapper required.
+// Code can run directly — no 'public static void main' needed.
+
+// Java uses typed declarations like 'int[]' for integer arrays.
+// JavaScript uses 'const' or 'let' — no type needed, it figures it out.
+const numbers = [5, 10, 15, 20];
+
+// Java: int sum = 0;  — must declare the type 'int'
+// JavaScript: let sum = 0; — 'let' means this value can change later
+let sum = 0;
+
+// The for loop syntax is identical in both Java and JavaScript!
+// Java:       for (int i = 0; i < numbers.length; i++)
+// JavaScript: for (let i = 0; i < numbers.length; i++)
+// Only difference: Java uses 'int i', JavaScript uses 'let i'
+for (let i = 0; i < numbers.length; i++) {
+
+    // The if condition is exactly the same in both languages
+    if (numbers[i] > 10) {
+
+        // Java:       sum = sum + numbers[i];
+        // JavaScript: sum = sum + numbers[i];  — identical!
+        sum = sum + numbers[i];
+    }
+}
+
+// Java uses System.out.println() to print to the console
+// JavaScript uses console.log() — much shorter!
+// Both use "+" to join text and numbers into one string
+console.log("Total: " + sum);
+
+// Output: Total: 35
+// (Only 15 and 20 are greater than 10, so 15 + 20 = 35)
+
+
+KEY DIFFERENCES SUMMARY:
+-------------------------
+| Feature              | Java                        | JavaScript              |
+|----------------------|-----------------------------|-------------------------|
+| Entry point          | public static void main()   | Just write the code     |
+| Integer variable     | int sum = 0;                | let sum = 0;            |
+| Integer array        | int[] numbers = {5,10,...}  | const numbers = [5,10..]|
+| Loop counter         | int i = 0                   | let i = 0               |
+| Print to console     | System.out.println()        | console.log()           |
+| Array length         | numbers.length              | numbers.length (same!)  |
+| Types required?      | Yes (strict typing)         | No (dynamic typing)     |

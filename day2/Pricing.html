@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pricing Table</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #1a202c;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: #718096;
+      margin-bottom: 48px;
+      font-size: 1rem;
+    }
+
+    .pricing-wrapper {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 40px 32px;
+      width: 280px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card.pro {
+      background: #4f46e5;
+      color: #ffffff;
+      transform: scale(1.05);
+      box-shadow: 0 8px 32px rgba(79,70,229,0.35);
+    }
+
+    .card.pro:hover {
+      transform: scale(1.05) translateY(-6px);
+    }
+
+    .badge {
+      background: #fbbf24;
+      color: #1a202c;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .tier-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4f46e5;
+      margin-bottom: 8px;
+    }
+
+    .card.pro .tier-name {
+      color: #c7d2fe;
+    }
+
+    .price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #1a202c;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .card.pro .price {
+      color: #ffffff;
+    }
+
+    .period {
+      font-size: 0.85rem;
+      color: #a0aec0;
+      margin-bottom: 24px;
+    }
+
+    .card.pro .period {
+      color: #c7d2fe;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .card.pro .divider {
+      background: rgba(255,255,255,0.2);
+    }
+
+    ul {
+      list-style: none;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+
+    ul li {
+      font-size: 0.9rem;
+      color: #4a5568;
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card.pro ul li {
+      color: #e0e7ff;
+    }
+
+    ul li::before {
+      content: "✓";
+      font-weight: 700;
+      color: #4f46e5;
+      flex-shrink: 0;
+    }
+
+    .card.pro ul li::before {
+      color: #fbbf24;
+    }
+
+    ul li.disabled {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
+    ul li.disabled::before {
+      content: "✕";
+      color: #a0aec0;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid #4f46e5;
+      background: transparent;
+      color: #4f46e5;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn:hover {
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    .card.pro .btn {
+      background: #ffffff;
+      color: #4f46e5;
+      border-color: #ffffff;
+    }
+
+    .card.pro .btn:hover {
+      background: #e0e7ff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Simple, Transparent Pricing</h1>
+  <p class="subtitle">Choose the plan that works best for you.</p>
+
+  <div class="pricing-wrapper">
+
+    <!-- Basic -->
+    <div class="card">
+      <div class="tier-name">Basic</div>
+      <div class="price">$9</div>
+      <div class="period">per month</div>
+      <div class="divider"></div>
+      <ul>
+        <li>1 User</li>
+        <li>5 Projects</li>
+        <li>10 GB Storage</li>
+        <li>Email Support</li>
+        <li class="disabled">API Access</li>
+        <li class="disabled">Custom Domain</li>
+      </ul>
+      <button class="btn">Get Started</button>
+    </div>
+
+    <!-- Pro (highlighted) -->
+    <div class="card pro">
+      <div class="badge">Most Popular</div>
+      <div class="tier-name">Pro</div>
+      <div class="price">$29</div>
+      <div class="period">per month</div>
+      <div class="divider"></div>
+      <ul>
+        <li>5 Users</li>
+        <li>Unlimited Projects</li>
+        <li>100 GB Storage</li>
+        <li>Priority Support</li>
+        <li>API Access</li>
+        <li class="disabled">Custom Domain</li>
+      </ul>
+      <button class="btn">Get Started</button>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="card">
+      <div class="tier-name">Enterprise</div>
+      <div class="price">$79</div>
+      <div class="period">per month</div>
+      <div class="divider"></div>
+      <ul>
+        <li>Unlimited Users</li>
+        <li>Unlimited Projects</li>
+        <li>1 TB Storage</li>
+        <li>24/7 Dedicated Support</li>
+        <li>API Access</li>
+        <li>Custom Domain</li>
+      </ul>
+      <button class="btn">Contact Sales</button>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Input Form</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f4f7fb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .card-form-container {
+        width: 100%;
+        max-width: 420px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .card-form-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #1f2937;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #2563eb;
+        outline: none;
+    }
+
+    .row {
+        display: flex;
+        gap: 12px;
+    }
+
+    .row .form-group {
+        flex: 1;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+
+    .error {
+        color: #dc2626;
+        margin-top: 10px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .success {
+        color: #16a34a;
+        margin-top: 10px;
+        text-align: center;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+
+<div class="card-form-container">
+    <h2>Credit Card Payment</h2>
+
+    <form id="creditCardForm">
+        <div class="form-group">
+            <label for="cardName">Cardholder Name</label>
+            <input type="text" id="cardName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input
+                type="text"
+                id="cardNumber"
+                maxlength="19"
+                placeholder="1234 5678 9012 3456"
+                required>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="expiry">Expiry Date</label>
+                <input type="month" id="expiry" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input
+                    type="password"
+                    id="cvv"
+                    maxlength="4"
+                    pattern="[0-9]{3,4}"
+                    required>
+            </div>
+        </div>
+
+        <button type="submit">Submit Payment</button>
+
+        <div id="message"></div>
+    </form>
+</div>
+
+<script>
+    const cardNumberInput = document.getElementById("cardNumber");
+    const form = document.getElementById("creditCardForm");
+    const message = document.getElementById("message");
+
+    // Auto-format card number with spaces every 4 digits
+    cardNumberInput.addEventListener("input", function () {
+        let value = this.value.replace(/\D/g, ""); // Keep only digits
+        value = value.substring(0, 16); // Limit to 16 digits
+
+        let formatted = value.match(/.{1,4}/g);
+        this.value = formatted ? formatted.join(" ") : "";
+    });
+
+    // Validate card number before submission
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const digitsOnly = cardNumberInput.value.replace(/\s/g, "");
+
+        if (digitsOnly.length !== 16) {
+            message.className = "error";
+            message.textContent =
+                "Invalid card number. It must contain exactly 16 digits.";
+            return;
+        }
+
+        message.className = "success";
+        message.textContent =
+            "Payment submitted successfully!";
+    });
+</script>
+
+</body>
+</html>

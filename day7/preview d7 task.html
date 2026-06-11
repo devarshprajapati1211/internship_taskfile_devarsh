@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Employee Details</h2>
+
+    <table id="employeeTable">
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Salary (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <script>
+        // Employee JSON data
+        const employees = [
+            {
+                "empId": 101,
+                "name": "Aarav Patel",
+                "department": "IT",
+                "salary": 65000
+            },
+            {
+                "empId": 102,
+                "name": "Priya Shah",
+                "department": "HR",
+                "salary": 58000
+            },
+            {
+                "empId": 103,
+                "name": "Rahul Mehta",
+                "department": "Finance",
+                "salary": 72000
+            },
+            {
+                "empId": 104,
+                "name": "Neha Joshi",
+                "department": "Marketing",
+                "salary": 61000
+            },
+            {
+                "empId": 105,
+                "name": "Karan Desai",
+                "department": "Operations",
+                "salary": 68000
+            }
+        ];
+
+        // Select table body
+        const tableBody = document.querySelector("#employeeTable tbody");
+
+        // Map JSON data to table rows using DOM manipulation
+        employees.forEach(employee => {
+            const row = document.createElement("tr");
+
+            const empIdCell = document.createElement("td");
+            empIdCell.textContent = employee.empId;
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = employee.name;
+
+            const departmentCell = document.createElement("td");
+            departmentCell.textContent = employee.department;
+
+            const salaryCell = document.createElement("td");
+            salaryCell.textContent = employee.salary.toLocaleString();
+
+            row.appendChild(empIdCell);
+            row.appendChild(nameCell);
+            row.appendChild(departmentCell);
+            row.appendChild(salaryCell);
+
+            tableBody.appendChild(row);
+        });
+    </script>
+
+</body>
+</html>
