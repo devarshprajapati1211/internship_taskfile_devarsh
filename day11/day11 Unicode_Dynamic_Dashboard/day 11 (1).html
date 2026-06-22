@@ -1,0 +1,239 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0f;--surf:#111118;--bdr:#222230;--bdrh:#3a3a55;
+    --txt:#e8e8f0;--acc:#7b61ff;--acc2:#ff6b35;
+    --grn:#39d98a;--red:#ff4d6d;--yel:#ffd166;
+    --mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;
+  }
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);padding:0}
+  .header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--bdr);background:rgba(10,10,15,0.96);position:sticky;top:0;z-index:50}
+  .logo{display:flex;align-items:center;gap:8px}
+  .logo-mark{color:var(--acc);font-size:18px;display:inline-block;animation:spin 12s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .logo-text{font-size:17px;font-weight:800;letter-spacing:.1em}
+  .logo-sub{font-family:var(--mono);font-size:11px;color:#505068}
+  .live{font-family:var(--mono);font-size:10px;color:var(--grn);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .share-btn{display:flex;align-items:center;gap:6px;background:var(--acc);color:#fff;border:none;border-radius:6px;padding:8px 14px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.05em;cursor:pointer;transition:background .2s,transform .15s}
+  .share-btn:hover{background:#9b81ff;transform:translateY(-1px)}
+  .stats-bar{display:flex;align-items:center;border-bottom:1px solid var(--bdr);background:var(--surf);overflow-x:auto}
+  .stat{display:flex;flex-direction:column;padding:14px 20px;gap:3px;flex-shrink:0}
+  .stat-lbl{font-family:var(--mono);font-size:9px;color:#505068;text-transform:uppercase;letter-spacing:.1em}
+  .stat-val{font-family:var(--mono);font-size:18px;color:var(--txt)}
+  .sdiv{width:1px;height:32px;background:var(--bdr);flex-shrink:0}
+  .filter-bar{display:flex;align-items:center;gap:6px;padding:10px 20px;border-bottom:1px solid var(--bdr);flex-wrap:wrap}
+  .flbl{font-family:var(--mono);font-size:10px;color:#505068;text-transform:uppercase;letter-spacing:.1em;flex-shrink:0}
+  .fbtn{background:transparent;border:1px solid var(--bdr);color:#8080a0;border-radius:4px;padding:4px 10px;font-family:var(--mono);font-size:10px;cursor:pointer;transition:all .15s;letter-spacing:.04em}
+  .fbtn:hover{border-color:var(--acc);color:var(--acc)}
+  .fbtn.active{background:var(--acc);border-color:var(--acc);color:#fff}
+  .fspace{flex:1}
+  .sort-sel{background:var(--surf);border:1px solid var(--bdr);color:var(--txt);border-radius:4px;padding:4px 8px;font-family:var(--mono);font-size:10px;cursor:pointer;outline:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:18px 20px}
+  .card{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;cursor:default;transition:border-color .2s,transform .2s,box-shadow .2s;animation:cardIn .4s ease backwards}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .card:hover{border-color:var(--bdrh);transform:translateY(-2px);box-shadow:0 10px 32px rgba(123,97,255,.12)}
+  .cat-badge{position:absolute;top:0;right:0;background:var(--acc);color:#fff;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-bottom-left-radius:5px;opacity:.7}
+  .cid{font-family:var(--mono);font-size:9px;color:#505068}
+  .cname{font-size:13px;font-weight:700;color:var(--txt);line-height:1.3}
+  .cprice{font-family:var(--mono);font-size:20px;color:var(--acc2)}
+  .cprice span{font-size:11px;color:#505068}
+  .cdiv{height:1px;background:var(--bdr)}
+  .cmeta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mlbl{font-family:var(--mono);font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:#505068;margin-bottom:2px}
+  .mval{font-family:var(--mono);font-size:12px;color:var(--txt)}
+  .sbadge{display:inline-flex;align-items:center;border-radius:4px;padding:2px 7px;font-family:var(--mono);font-size:10px;font-weight:500}
+  .sin{background:rgba(57,217,138,.12);color:var(--grn)}
+  .sout{background:rgba(255,77,109,.12);color:var(--red)}
+  .stars{color:var(--yel);font-size:11px}
+  .rnum{font-family:var(--mono);font-size:12px;color:var(--yel)}
+  .trend{font-family:var(--mono);font-size:11px;font-weight:500}
+  .tup{color:var(--grn)}.tdown{color:var(--red)}.tneutral{color:#808098}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:flex-end;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+  .overlay.vis{display:flex;animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .cbox{width:100%;max-width:680px;background:#0d0d14;border:1px solid var(--bdrh);border-radius:10px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.7);animation:slideUp .25s ease}
+  @keyframes slideUp{from{transform:translateY(18px)}to{transform:translateY(0)}}
+  .chead{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#16161f;border-bottom:1px solid var(--bdr)}
+  .ctitle{font-family:var(--mono);font-size:10px;color:var(--grn);letter-spacing:.06em}
+  .cclose{background:transparent;border:none;color:#606080;cursor:pointer;font-size:13px;transition:color .15s}
+  .cclose:hover{color:var(--red)}
+  .cout{padding:16px;font-family:var(--mono);font-size:11px;line-height:1.7;color:#c0c0e0;max-height:340px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
+</style>
+
+<h2 class="sr-only">NEXUS e-commerce product dashboard with 8 products, filters, and share functionality</h2>
+
+<div class="header">
+  <div class="logo">
+    <span class="logo-mark">◈</span>
+    <span class="logo-text">NEXUS</span>
+    <span class="logo-sub">/ inventory</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <span class="live">● LIVE</span>
+    <button class="share-btn" id="shareBtn">⬡ Share Data</button>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-lbl">Products</span><span class="stat-val" id="sTotal">—</span></div>
+  <div class="sdiv"></div>
+  <div class="stat"><span class="stat-lbl">In Stock</span><span class="stat-val" id="sIn" style="color:var(--grn)">—</span></div>
+  <div class="sdiv"></div>
+  <div class="stat"><span class="stat-lbl">Out of Stock</span><span class="stat-val" id="sOut" style="color:var(--red)">—</span></div>
+  <div class="sdiv"></div>
+  <div class="stat"><span class="stat-lbl">Avg Rating</span><span class="stat-val" id="sRating" style="color:var(--yel)">—</span></div>
+  <div class="sdiv"></div>
+  <div class="stat"><span class="stat-lbl">Total Sales</span><span class="stat-val" id="sSales">—</span></div>
+</div>
+
+<div class="filter-bar">
+  <span class="flbl">Filter:</span>
+  <button class="fbtn active" data-filter="all">All</button>
+  <button class="fbtn" data-filter="Electronics">Electronics</button>
+  <button class="fbtn" data-filter="Accessories">Accessories</button>
+  <button class="fbtn" data-filter="Furniture">Furniture</button>
+  <button class="fbtn" data-filter="Storage">Storage</button>
+  <button class="fbtn" data-filter="Smart Home">Smart Home</button>
+  <div class="fspace"></div>
+  <span class="flbl">Sort:</span>
+  <select class="sort-sel" id="sortSel">
+    <option value="default">Default</option>
+    <option value="price-asc">Price ↑</option>
+    <option value="price-desc">Price ↓</option>
+    <option value="rating">Rating</option>
+    <option value="sales">Sales</option>
+  </select>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="overlay" id="overlay">
+  <div class="cbox">
+    <div class="chead">
+      <span class="ctitle">▸ console.log — share payload</span>
+      <button class="cclose" id="closeBtn">✕</button>
+    </div>
+    <pre class="cout" id="cout"></pre>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  {productId:"PRD-001",productName:"Wireless Noise-Cancelling Headphones",category:"Electronics",price:299.99,inStock:true,stock:142,rating:4.8,sales:1240,trend:"up"},
+  {productId:"PRD-002",productName:"Ergonomic Standing Desk",category:"Furniture",price:749.00,inStock:true,stock:38,rating:4.6,sales:530,trend:"up"},
+  {productId:"PRD-003",productName:"4K Ultra-Wide Monitor",category:"Electronics",price:899.95,inStock:false,stock:0,rating:4.9,sales:875,trend:"neutral"},
+  {productId:"PRD-004",productName:"Mechanical Keyboard RGB",category:"Accessories",price:159.99,inStock:true,stock:203,rating:4.5,sales:2100,trend:"up"},
+  {productId:"PRD-005",productName:"Portable SSD 2TB",category:"Storage",price:189.00,inStock:true,stock:17,rating:4.7,sales:670,trend:"down"},
+  {productId:"PRD-006",productName:"Webcam 4K Pro",category:"Electronics",price:219.99,inStock:false,stock:0,rating:4.3,sales:390,trend:"down"},
+  {productId:"PRD-007",productName:"Smart Home Hub",category:"Smart Home",price:129.95,inStock:true,stock:95,rating:4.4,sales:1580,trend:"up"},
+  {productId:"PRD-008",productName:"USB-C Docking Station",category:"Accessories",price:99.99,inStock:true,stock:61,rating:4.6,sales:3200,trend:"up"}
+];
+
+let activeFilter = "all", activeSort = "default";
+
+function stars(r){
+  const f=Math.floor(r),h=r%1>=.5?1:0,e=5-f-h;
+  return "★".repeat(f)+(h?"½":"")+"☆".repeat(e);
+}
+function trendLabel(t){return{up:"↑ Rising",down:"↓ Falling",neutral:"→ Stable"}[t]||"—"}
+
+function getDS(){
+  let list = activeFilter==="all" ? [...PRODUCTS] : PRODUCTS.filter(p=>p.category===activeFilter);
+  if(activeSort==="price-asc")  list.sort((a,b)=>a.price-b.price);
+  if(activeSort==="price-desc") list.sort((a,b)=>b.price-a.price);
+  if(activeSort==="rating")     list.sort((a,b)=>b.rating-a.rating);
+  if(activeSort==="sales")      list.sort((a,b)=>b.sales-a.sales);
+  return list;
+}
+
+function createCard(p,i){
+  const c=document.createElement("article");
+  c.className="card";
+  c.style.animationDelay=`${i*0.06}s`;
+  const sc=p.inStock?"sin":"sout";
+  const st=p.inStock?`● In Stock (${p.stock})`:"○ Out of Stock";
+  const tr=p.trend;
+  c.innerHTML=`
+    <span class="cat-badge">${p.category}</span>
+    <div><div class="cid">${p.productId}</div><div class="cname">${p.productName}</div></div>
+    <div class="cprice">$${p.price.toFixed(2)} <span>USD</span></div>
+    <div class="cdiv"></div>
+    <div class="cmeta">
+      <div><div class="mlbl">Status</div><span class="sbadge ${sc}">${st}</span></div>
+      <div><div class="mlbl">Sales</div><div class="mval">${p.sales.toLocaleString()}</div></div>
+      <div><div class="mlbl">Rating</div><div style="display:flex;align-items:center;gap:4px"><span class="stars">${stars(p.rating)}</span><span class="rnum">${p.rating}</span></div></div>
+      <div><div class="mlbl">Trend</div><span class="trend t${tr}">${trendLabel(tr)}</span></div>
+    </div>`;
+  return c;
+}
+
+function renderGrid(){
+  const g=document.getElementById("grid");
+  const ds=getDS();
+  g.innerHTML="";
+  if(!ds.length){g.innerHTML='<p style="color:#505068;font-family:var(--mono);font-size:12px;padding:12px">No products match this filter.</p>';return;}
+  ds.forEach((p,i)=>g.appendChild(createCard(p,i)));
+}
+
+function renderStats(){
+  const t=PRODUCTS.length, ins=PRODUCTS.filter(p=>p.inStock).length;
+  const avg=(PRODUCTS.reduce((s,p)=>s+p.rating,0)/t).toFixed(2);
+  const ts=PRODUCTS.reduce((s,p)=>s+p.sales,0).toLocaleString();
+  document.getElementById("sTotal").textContent=t;
+  document.getElementById("sIn").textContent=ins;
+  document.getElementById("sOut").textContent=t-ins;
+  document.getElementById("sRating").textContent=avg;
+  document.getElementById("sSales").textContent=ts;
+}
+
+document.querySelectorAll(".fbtn").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    activeFilter=b.dataset.filter;
+    renderGrid();
+  });
+});
+
+document.getElementById("sortSel").addEventListener("change",e=>{
+  activeSort=e.target.value; renderGrid();
+});
+
+document.getElementById("shareBtn").addEventListener("click",()=>{
+  const ds=getDS();
+  const payload={
+    update_id:Date.now(),
+    dashboard:{
+      title:"NEXUS Inventory Dashboard",
+      generated_at:new Date().toISOString(),
+      filters_applied:{category:activeFilter,sort:activeSort},
+      summary:{
+        total_products:PRODUCTS.length,
+        visible_products:ds.length,
+        in_stock_count:PRODUCTS.filter(p=>p.inStock).length,
+        out_of_stock_count:PRODUCTS.filter(p=>!p.inStock).length,
+        average_rating:parseFloat((PRODUCTS.reduce((s,p)=>s+p.rating,0)/PRODUCTS.length).toFixed(2)),
+        total_sales:PRODUCTS.reduce((s,p)=>s+p.sales,0)
+      },
+      data:ds
+    }
+  };
+  console.log("%c[NEXUS] Share Data Payload","color:#7b61ff;font-weight:bold;font-size:14px;");
+  console.log(JSON.stringify(payload,null,2));
+  document.getElementById("cout").textContent=JSON.stringify(payload,null,2);
+  document.getElementById("overlay").classList.add("vis");
+});
+
+document.getElementById("closeBtn").addEventListener("click",()=>{
+  document.getElementById("overlay").classList.remove("vis");
+});
+document.getElementById("overlay").addEventListener("click",e=>{
+  if(e.target===e.currentTarget) e.currentTarget.classList.remove("vis");
+});
+
+renderStats();
+renderGrid();
+</script>
